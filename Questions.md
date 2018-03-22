@@ -81,7 +81,7 @@ The Arduino needs to:
 
 **4. What range of output X & Y values do you need? Is it better to map the values from the inputs to the outputs in the Arduino code, the Node code or Client code ? Why?**
 
-You basically need X and Y values mapped to the width and height of your canvas container, respectively. 
+You basically need X and Y values mapped to the width and height of your canvas container, respectively, with whatever padding your heart desires. I do this in the client code, because the client interfaces with the browser window and has access to the Sketch instance.
 
 **5. How often do you need to be sending data from the Arduino?**
 
