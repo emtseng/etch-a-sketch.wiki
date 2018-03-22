@@ -2,14 +2,63 @@
 
 **1. Where in this code does the drawing occur?**
 
+Drawing occurs in this socket handler:
 
+```js
+    socket.on('new-pos', function(newPosition) { // handling new sensor values
+
+      //TODO: Map the incoming 10-bit numbers to the height and width of the screen.
+      // See https://github.com/soulwire/sketch.js/wiki/API for sketch references
+
+      if(firstMessage){ // if its the first message store that value as previous
+        firstMessage=false;
+        previousPosition=newPosition;
+      }else{ // any other message we use to draw.
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.fillStyle = ctx.strokeStyle = COLOUR;
+        ctx.lineWidth = radius;
+        ctx.beginPath();  //begin a adrawing
+        ctx.moveTo( previousPosition[0], previousPosition[1] ); // from
+        ctx.lineTo( newPosition[0],  newPosition[1]); // to
+        ctx.stroke(); // and only draw a stroke
+        previousPosition=newPosition; // update to the new position.
+       }
+```
 
 **2. What are the inputs to the drawing function?**
+
+The drawing function takes new sensor values via ```newPosition```, the param passed on a "new-pos" event to the socket. On the server side, this value is emitted in a "new-pos" event via io in the code below. This all, of course, originates from the sensor data written to Serial in sensorCode.ino.
+
+```
+serial.pipe(parser);
+parser.on('data', function(data) { // on data from the arduino
+  if(data=='rst'){  // if its the 'rst' string call reset
+    io.emit('reset');
+  }else{ // any other data we try to forward by spliting it
+    var transmitData = [data.split(',')[0],data.split(',')[1]];
+    io.emit('new-pos', transmitData);
+  }
+});
+```
+
 **3. How can the screen be cleared?**
+
+The screen can be cleared by emitting a _reset_ event to the socket, which clears the canvas in its handler:
+
+```js
+    socket.on('reset', function() { // on a 'reset' message clean and reste firstMessage
+      firstMessage=true;
+      ctx.clear();
+    });
+```
+
 
 # Part B. Etch-a-sketch 
 
 **1. Describe which sensors you are using as inputs and why.**
+
+
 
 **2. In what format does the server expect the X & Y values from the Arduino?**
 
