@@ -5,13 +5,13 @@
 Drawing occurs in this socket handler:
 
 ```js
-    socket.on('new-pos', function(newPosition) { // handling new sensor values
+socket.on('new-pos', function(newPosition) { // handling new sensor values
 
-      //TODO: Map the incoming 10-bit numbers to the height and width of the screen.
-      // See https://github.com/soulwire/sketch.js/wiki/API for sketch references
+//TODO: Map the incoming 10-bit numbers to the height and width of the screen.
+// See https://github.com/soulwire/sketch.js/wiki/API for sketch references
 
-      if(firstMessage){ // if its the first message store that value as previous
-        firstMessage=false;
+if(firstMessage){ // if its the first message store that value as previous
+      firstMessage=false;
         previousPosition=newPosition;
       }else{ // any other message we use to draw.
         ctx.lineCap = 'round';
@@ -58,7 +58,7 @@ The screen can be cleared by emitting a _reset_ event to the socket, which clear
 
 **1. Describe which sensors you are using as inputs and why.**
 
-
+I'm using two rotary encoders, because I was able to find two, and because it's the closest to the actual Etch-a-Sketch experience we can get.
 
 **2. In what format does the server expect the X & Y values from the Arduino?**
 
