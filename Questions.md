@@ -58,18 +58,38 @@ The screen can be cleared by emitting a _reset_ event to the socket, which clear
 
 **1. Describe which sensors you are using as inputs and why.**
 
-I'm using two rotary encoders, because I was able to find two, and because it's the closest to the actual Etch-a-Sketch experience we can get.
+I'm using two potentiometers, because they actually map onto this use case -- there's a limited range of x- and y-values -- and because the rotary encoders were in short supply.
 
 **2. In what format does the server expect the X & Y values from the Arduino?**
 
+The server expects a string. Valid drawing values will be presented as a comma-delimited string "<X>,<Y>". Reset commands will be a string "rst".
+
+```js
+var transmitData = [data.split(',')[0],data.split(',')[1]];
+```
+
 **3. What else does the Arduino need to do? The sensorCode folder has an almost working example.**
+
+The Arduino needs to:
+1. Set an interval for reading new data
+2. Begin the Serial connection with a baudrate of 115200
+3. Process values from the chosen sensor
+4. Convert them into a string
+5. Write them to Serial
+6. Handle the "reset" condition -- process a sensor input for whether or not you want to reset
+7. If that reset condition is true (i.e. if a button is pressed), write "rst" to Serial
 
 **4. What range of output X & Y values do you need? Is it better to map the values from the inputs to the outputs in the Arduino code, the Node code or Client code ? Why?**
 
+You basically need X and Y values mapped to the width and height of your canvas container, respectively. 
+
 **5. How often do you need to be sending data from the Arduino?**
+
+I only want to send data from the Arduino when there is a change.
 
 **6. Include a copy of the Arduino code, and a copy of your Server and client side code.**
 
+See repo.
+
 # Part C. Make it yours
 
-**Upload video of your Etch-a-Sketch in action, being used by someone else in the class!**
