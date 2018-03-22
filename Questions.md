@@ -30,7 +30,7 @@ Drawing occurs in this socket handler:
 
 The drawing function takes new sensor values via ```newPosition```, the param passed on a "new-pos" event to the socket. On the server side, this value is emitted in a "new-pos" event via io in the code below. This all, of course, originates from the sensor data written to Serial in sensorCode.ino.
 
-```
+```c++
 serial.pipe(parser);
 parser.on('data', function(data) { // on data from the arduino
   if(data=='rst'){  // if its the 'rst' string call reset
