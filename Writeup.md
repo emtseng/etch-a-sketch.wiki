@@ -1,4 +1,12 @@
-# Part A. Node canvas
+For this lab I used potentiometers for the X and Y inputs of my etch-a-sketch and a reset button for the "shake". For my extra feature, I added the ability to change colors on the web client while drawing.
+
+![](https://dl.dropboxusercontent.com/s/uzwkbit2hcufyeu/IMG_7886.JPG?dl=0)
+
+![](https://dl.dropboxusercontent.com/s/lmy8qojkzijaec5/Screen%20Shot%202018-03-23%20at%202.03.51%20PM.png?dl=0)
+
+# Questions
+
+## Part A. Node canvas
 
 **1. Where in this code does the drawing occur?**
 
@@ -54,7 +62,7 @@ The screen can be cleared by emitting a _reset_ event to the socket, which clear
 ```
 
 
-# Part B. Etch-a-sketch 
+## Part B. Etch-a-sketch 
 
 **1. Describe which sensors you are using as inputs and why.**
 
@@ -90,6 +98,3 @@ I only want to send data from the Arduino when there is a change.
 **6. Include a copy of the Arduino code, and a copy of your Server and client side code.**
 
 See repo.
-
-# Part C. Make it yours
-
