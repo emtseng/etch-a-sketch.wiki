@@ -1,5 +1,7 @@
 For this lab I used potentiometers for the X and Y inputs of my etch-a-sketch and a reset button for the "shake". For my extra feature, I added the ability to change colors on the web client while drawing.
 
+[Video here.](https://vimeo.com/261877419)
+
 ![](https://dl.dropboxusercontent.com/s/uzwkbit2hcufyeu/IMG_7886.JPG?dl=0)
 
 ![](https://dl.dropboxusercontent.com/s/lmy8qojkzijaec5/Screen%20Shot%202018-03-23%20at%202.03.51%20PM.png?dl=0)
